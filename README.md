@@ -59,13 +59,27 @@ git status --short
 
 ## 安裝
 
+本專案同時支援直接執行腳本，以及掛載為 AI Agent Skill（`name: ascii-animate`）：
+
+| AI 工具 | 全域 Skill 目錄 | 單一專案 Skill 目錄 |
+|---|---|---|
+| Antigravity CLI（`agy`） | `~/.agents/skills/ascii-animate/` | `專案/.agents/skills/ascii-animate/` |
+| Claude Code（`claude`） | `~/.claude/skills/ascii-animate/` | `專案/.claude/skills/ascii-animate/` |
+| Codex CLI / Cursor | `~/.codex/skills/ascii-animate/`、`~/.cursor/skills/ascii-animate/` | — |
+
 ```bash
-# 1. 下載專案並進入目錄（若要作為 AI Agent Skill，可再軟連結至 ~/.agents/skills/ascii-animate 或 ~/.claude/skills/ascii-animate）
+# 1. 下載專案並進入目錄
 git clone https://github.com/ShibaYui/asciiAnimateSkill.git && cd asciiAnimateSkill
 
-# 2. 確認執行環境就緒（只用本地影片可略過 yt-dlp）
+# 2. 導入 AI CLI（依使用的工具擇一或並用軟連結；直接手動跑腳本可略過此步）
+mkdir -p ~/.agents/skills && ln -s "$(pwd)" ~/.agents/skills/ascii-animate     # agy
+mkdir -p ~/.claude/skills && ln -s "$(pwd)" ~/.claude/skills/ascii-animate     # claude
+
+# 3. 確認執行環境就緒（只用本地影片可略過 yt-dlp）
 which python3 ffmpeg yt-dlp
 ```
+
+導入後重開 `agy` 或 `claude`，就能直接用自然語言請 AI 幫你把影片轉成 ASCII 動畫，或在支援 slash command 的工具輸入 `/ascii-animate` 呼叫。
 
 ## 快速上手
 
