@@ -32,42 +32,36 @@ python3 scripts/play_frames.py frames.txt 24                          # 改以�
 
 ## 支援平台與下載
 
-從 [https://github.com/ShibaYui](https://github.com/ShibaYui) 對應專案的 Release 頁取得壓縮檔（或直接 clone 原始碼），解壓即可使用，不需編譯；內容為 `SKILL.md` 與三支 Python 腳本，沒有獨立編譯執行檔，各平台共用同一份檔案。
+本專案為純文字與腳本目錄（`SKILL.md` 與三支 Python 腳本），不需編譯；請從 [GitHub repo](https://github.com/ShibaYui/asciiAnimateSkill) 以 `git clone` 下載，或在頁面點 **Code → Download ZIP** 解壓即可，各平台共用同一份檔案。
 
-| 平台 | 檔名 |
+| 平台 | 取得方式 |
 |------|------|
-| Apple Silicon Mac、Intel Mac、Linux x86_64 | `<發布檔名>` |
-| Windows x64（建議於 WSL 或 Git Bash 執行） | `<發布檔名>` |
+| Apple Silicon Mac、Intel Mac、Linux x86_64 | `asciiAnimateSkill`（`git clone` 或 GitHub ZIP） |
+| Windows x64（建議於 WSL 或 Git Bash 執行） | `asciiAnimateSkill`（`git clone` 或 GitHub ZIP） |
 
 執行期需有 `python3`（不需第三方套件）與 `ffmpeg` 在 `PATH` 上；輸入 YouTube 網址時另需 `yt-dlp`。Windows 原生環境沒有 `cp` 執行檔，複製本地影片會失敗，請改在 WSL 或 Git Bash 執行。
 
 ## 校驗
 
-同目錄的 `<SHA256SUMS>` 列出壓縮檔的 SHA-256 雜湊值。
+沒有預編譯二進位檔與 `SHA256SUMS`；下載或 `git clone` 後可確認檔案齊全且未被更動：
 
 ```bash
-# macOS
-shasum -a 256 -c <SHA256SUMS>
-
-# Linux
-sha256sum -c <SHA256SUMS>
+# macOS / Linux
+ls SKILL.md scripts/download_video.py scripts/convert_frames.py scripts/play_frames.py
+git status --short   # 若以 git clone 取得，無任何輸出代表檔案未遭更動
 ```
 
 ```powershell
-# Windows：比對輸出的 Hash 與 <SHA256SUMS> 內的值
-Get-FileHash .\<發布檔名> -Algorithm SHA256
+# Windows：確認檔案齊全；執行腳本請改至 WSL 或 Git Bash
+Get-ChildItem SKILL.md, scripts\download_video.py, scripts\convert_frames.py, scripts\play_frames.py
+git status --short
 ```
-
-> [!Warning]
-> **macOS 與 Windows 會標記瀏覽器下載的檔案**
->
-> 解壓前先解除標記：macOS 執行 `xattr -d com.apple.quarantine <發布檔名>`，Windows 執行 `Unblock-File .\<發布檔名>`。這會繞過系統的下載來源檢查，只對校驗值核對過的檔案這麼做。
 
 ## 安裝
 
 ```bash
-# 1. 解壓並進入目錄
-tar -xzf <發布檔名> && cd <目錄名稱>
+# 1. 下載專案並進入目錄（若要作為 AI Agent Skill，可再軟連結至 ~/.agents/skills/ascii-animate 或 ~/.claude/skills/ascii-animate）
+git clone https://github.com/ShibaYui/asciiAnimateSkill.git && cd asciiAnimateSkill
 
 # 2. 確認執行環境就緒（只用本地影片可略過 yt-dlp）
 which python3 ffmpeg yt-dlp
@@ -123,7 +117,7 @@ clear && python3 scripts/play_frames.py frames.txt
 
 - `2026-12-13`：首版釋出；含 `SKILL.md` 與 `download_video.py`、`convert_frames.py`、`play_frames.py` 三支腳本。
 - 查版本：腳本無 `-version` 旗標，以本文件開頭的對應版本日期為準。
-- 變更紀錄：目前沒有 `CHANGELOG.md`，請見 [https://github.com/ShibaYui](https://github.com/ShibaYui) 對應專案頁面。
+- 變更紀錄：目前沒有 `CHANGELOG.md`，請見 [GitHub commits](https://github.com/ShibaYui/asciiAnimateSkill/commits/main)。
 
 ## 授權
 
@@ -131,4 +125,4 @@ clear && python3 scripts/play_frames.py frames.txt
 
 ## 回報問題
 
-請至 [https://github.com/ShibaYui](https://github.com/ShibaYui) 的對應專案頁面提交 Issue。回報時請附上版本（或發布檔名）、作業系統與架構、`python3 --version` 與 `ffmpeg -version` 的輸出，以及完整錯誤訊息。
+請至 [GitHub Issues](https://github.com/ShibaYui/asciiAnimateSkill/issues) 提交 Issue。回報時請附上版本（本文件開頭的對應版本日期或 `git rev-parse --short HEAD`）、作業系統與架構、`python3 --version` 與 `ffmpeg -version` 的輸出，以及完整錯誤訊息。
