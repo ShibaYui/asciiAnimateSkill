@@ -2,7 +2,7 @@
 
 把 YouTube 或本地影片轉成黑底白字剪影的終端機 ASCII 動畫，給想在命令列直接播放影片剪影的人使用，省去手動拆影格與排版的麻煩。
 
-本文件對應版本 `2026-12-13`（`SKILL.md` 與 `scripts/` 的最後修訂日）。完整流程與參數調整方式見 [SKILL.md](SKILL.md)。
+本文介紹黑白 ASCII 幀檔流程。彩色播放、手動取樣倍率與自動比對原片的用法，見 [SKILL.md](SKILL.md)。
 
 ## 白話版：這是什麼、怎麼用
 
@@ -32,7 +32,7 @@ python3 scripts/play_frames.py frames.txt 24                          # 改以�
 
 ## 支援平台與下載
 
-本專案為純文字與腳本目錄（`SKILL.md` 與三支 Python 腳本），不需編譯；請從 [GitHub repo](https://github.com/ShibaYui/asciiAnimateSkill) 以 `git clone` 下載，或在頁面點 **Code → Download ZIP** 解壓即可，各平台共用同一份檔案。
+本專案由 `SKILL.md` 與 Python 腳本組成，不需編譯；請從 [GitHub repo](https://github.com/ShibaYui/asciiAnimateSkill) 以 `git clone` 下載，或在頁面點 **Code → Download ZIP** 解壓即可，各平台共用同一份檔案。
 
 | 平台 | 取得方式 |
 |------|------|
